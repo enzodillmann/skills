@@ -1,0 +1,46 @@
+{
+  "skill_name": "rails-testing",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Tengo este test de Rails que no me convence, ¿cómo lo mejoro?\n\n```ruby\ndescribe 'the authenticate method for User' do\n  before { @user = User.create(email: 'test@example.com', password: '123456', active: true, role: 'admin') }\n\n  it 'should return true if the user is an admin and the password is correct' do\n    result = @user.authenticate('123456')\n    result.should == true\n    @user.admin?.should == true\n  end\n\n  it 'should return false if the password is wrong' do\n    result = @user.authenticate('wrong')\n    result.should == false\n  end\nend\n```",
+      "expected_output": "El test reescrito aplicando: sintaxis expect en lugar de should, describe con #método, let en lugar de before/@variable, contextos con 'cuando', una sola expectativa por test, y separación correcta de casos.",
+      "files": [],
+      "expectations": [
+        "Usa describe '#authenticate' para nombrar el método de instancia",
+        "Usa let en lugar de before con @variable",
+        "Usa la sintaxis expect(...).to en lugar de .should",
+        "No usa 'should' en las descripciones de it",
+        "Cada test tiene una sola expectativa (tests unitarios separados)",
+        "Los contextos empiezan con 'cuando', 'con' o 'sin'"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Necesito escribir tests para el controlador de órdenes en una app e-commerce. El endpoint DELETE /orders/:id permite eliminar una orden. ¿Qué casos debería testear y cómo los estructuro?",
+      "expected_output": "Estructura de tests con describe '#destroy', contextos para: orden encontrada, orden no encontrada, y orden que no pertenece al usuario. Cada contexto con los casos relevantes usando factories, let, expect y sin should.",
+      "files": [],
+      "expectations": [
+        "Propone al menos 3 contextos: recurso encontrado, no encontrado, y no pertenece al usuario",
+        "Usa describe '#destroy' o describe 'DELETE /orders/:id'",
+        "Los contextos empiezan con 'cuando' o equivalente",
+        "Sugiere usar FactoryBot en lugar de crear objetos manualmente",
+        "Usa sintaxis expect, no should",
+        "Cubre casos de edge (not found, not owned)"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Quiero agregar tests de integración con Capybara para el flujo de login de mi app Rails. El usuario ingresa email y password, si son correctos ve el dashboard, si no ve un error. ¿Cómo lo escribo bien?",
+      "expected_output": "Tests de integración con RSpec + Capybara, contextos con/sin credenciales válidas, uso de factories para el usuario, sin mocks innecesarios, expectativas sobre lo que el usuario ve en pantalla.",
+      "files": [],
+      "expectations": [
+        "Usa contextos separados para credenciales válidas e inválidas",
+        "Usa FactoryBot para crear el usuario de prueba",
+        "Las expectativas verifican lo que el usuario ve (have_content, have_css, etc.)",
+        "No usa variables de instancia (@user), usa let",
+        "No testea el controlador directamente, testea el comportamiento visible"
+      ]
+    }
+  ]
+}
